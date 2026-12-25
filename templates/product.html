@@ -1,1 +1,27 @@
-{% extends 'base.html' %}{% block title %}{{ product.name }} | Let’s Curry{% endblock %}{% block content %}<div class="breadcrumbs wrap"><a href="{{ url_for('home') }}">Home</a><span>/</span><a href="{{ url_for('products') }}">Our Products</a><span>/</span>{{ product.name }}</div><section class="product-detail wrap"><div class="detail-visual product-photo photo-{{ product.number }}"><span class="card-number">{{ product.number }} / 06</span><div class="photo-label">LET’S CURRY<br><b>{{ product.name }}</b></div><span class="detail-asterisk">✳</span></div><div class="detail-copy"><div class="eyebrow"><i></i> {{ product.category }}</div><h1>{{ product.name }}<em>.</em></h1><p class="detail-summary">{{ product.summary }}</p><p>{{ product.description }}</p><div class="specs"><div><small>PACK SIZE & PREPARATION</small><p>{{ product.pack }}</p></div><div><small>INGREDIENTS & ALLERGENS</small><p>{{ product.ingredients }}<br>{{ product.allergens }}</p></div><div><small>STORAGE & SHELF LIFE</small><p>{{ product.storage }}</p></div></div><a class="button dark" href="{{ url_for('contact') }}?product={{ product.name|urlencode }}">Ask about this product <span>↗</span></a><p class="placeholder-note">Product specifications shown as prompts until the approved product record is added.</p></div></section><section class="product-next"><div class="wrap product-next-inner"><span>GOOD FOOD FOR GOOD PEOPLE</span><a href="{{ url_for('products') }}">Back to all products ↗</a></div></section>{% endblock %}
+{% extends 'base.html' %}
+{% block title %}{{ product.name }} | Let’s Curry{% endblock %}
+{% block description %}{{ product.summary }} Explore applications and request information about {{ product.name }}.{% endblock %}
+{% block content %}
+<div class="breadcrumbs wrap"><a href="{{ url_for('home') }}">Home</a> / <a href="{{ url_for('products') }}">Our Products</a> / {{ product.name }}</div>
+<section class="product-detail wrap">
+  <div class="detail-visual"><img src="{{ url_for('static', filename=product.image) }}" alt="Illustrative serving of {{ product.name }}"></div>
+  <div class="detail-copy"><div class="eyebrow">{{ product.category }}</div><h1>{{ product.name }}</h1><p class="detail-summary">{{ product.summary }}</p><p>{{ product.description }}</p>
+  <div class="specs">
+    <div><h3>Flavour profile</h3><p>{{ product.flavour }}</p></div>
+    <div><h3>Suggested applications</h3><p>{{ product.applications|join(', ') }}</p></div>
+    {% for label, value in [('Pack sizes',product.pack),('Preparation',product.preparation),('Ingredients',product.ingredients),('Allergens',product.allergens),('Storage and shelf life',product.storage)] %}
+    <div><h3>{{ label }}</h3><p>{{ value or 'Request the approved product specification from our team.' }}</p></div>
+    {% endfor %}
+  </div>
+  {% if product.specification %}<a class="under-link" href="{{ url_for('static', filename=product.specification) }}" download>Download specification</a>{% endif %}
+  {% if config.get('STATIC_EXPORT') %}
+  <a class="button dark" href="https://let-s-curry-2.onrender.com/contact/?product={{ product.slug }}&amp;enquiry=Product%20enquiry">Ask about this product ↗</a>
+  <a class="under-link" href="https://let-s-curry-2.onrender.com/contact/?product={{ product.slug }}&amp;enquiry=Request%20a%20sample">Request a sample ↗</a>
+  {% else %}
+  <a class="button dark" href="{{ url_for('contact', product=product.slug, enquiry='Product enquiry') }}">Ask about this product ↗</a>
+  <a class="under-link" href="{{ url_for('contact', product=product.slug, enquiry='Request a sample') }}">Request a sample ↗</a>
+  {% endif %}
+  </div>
+</section>
+{% if related %}<section class="wrap catalogue-group"><h2>Related Kitchen Ideas</h2>{% for item in related %}<p><a class="under-link" href="{{ url_for('idea', slug=item.slug) }}">{{ item.title }} ↗</a></p>{% endfor %}</section>{% endif %}
+{% endblock %}

@@ -1,0 +1,9 @@
+<a class="product-card" href="{{ url_for('product', slug=p.slug) }}">
+  <div class="product-photo">
+    <img src="{{ url_for('static', filename=p.image) }}" alt="{{ p.name }}" loading="lazy" decoding="async">
+    <span class="card-number">{{ p.number }} / 06</span><span class="card-arrow">↗</span>
+  </div>
+  <div class="product-caption"><span>{{ p.name }}</span><span>↗</span></div>
+  <p class="card-desc">{{ p.summary }}</p>
+  <p class="card-applications">{{ p.applications|join(' · ') }}</p>
+</a>

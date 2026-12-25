@@ -1,1 +1,42 @@
-{% extends 'base.html' %}{% block title %}Contact | Let’s Curry{% endblock %}{% block content %}<section class="contact-layout wrap"><div class="contact-copy"><div class="eyebrow"><i></i> THE START OF SOMETHING GOOD</div><h1>Let’s talk about<br><em>your kitchen.</em></h1><p class="detail-summary">Tell us what you’d like to make. Our team will help with the next step.</p><div class="contact-aside"><span class="contact-spark">✳</span><p>Product question?<br>Thinking about a kitchen trial?<br><b>We’d love to hear about it.</b></p></div><div class="contact-details"><small>REACH OUR TEAM</small><p>Email and phone details will be added once confirmed by Let’s Curry.</p></div></div>{% if config.get('STATIC_EXPORT') %}<div class="contact-form"><p>To enquire, visit the live Let’s Curry contact page.</p><a class="button dark" href="https://let-s-curry-2.onrender.com/contact">Open live contact page ↗</a></div>{% else %}<form class="contact-form" method="post">{% if sent %}<div class="success"><b>Thanks, {{ request.form.get('name') }}.</b><br>Your enquiry has been recorded in this demo. Connect the form to the team inbox before launch.</div>{% endif %}{% if error %}<div class="error">{{ error }}</div>{% endif %}<div class="eyebrow">A FEW DETAILS TO GET US STARTED</div><div class="form-grid"><label>Your name <span>*</span><input name="name" required placeholder="How should we address you?"></label><label>Company <span>*</span><input name="company" required placeholder="Your business"></label><label>Email <span>*</span><input name="email" type="email" required placeholder="you@company.com"></label><label>Country / city<input name="location" placeholder="Where’s your kitchen?"></label><label class="full">Product or application<select name="product"><option value="">Choose what you’re interested in</option><option>Tomato Makhani</option><option>Onion Tomato Gravy</option><option>Szechwan Sauce</option><option>Korean BBQ Sauce</option><option>Green Chutney</option><option>Dal Makhani</option><option>Kitchen trial</option><option>Something else</option></select></label><label class="full">Your message <span>*</span><textarea name="message" rows="4" required placeholder="Tell us a little about what you’re cooking."></textarea></label></div><label class="privacy-check"><input type="checkbox" required> I agree to Let’s Curry using these details to respond to my enquiry. <a href="{{ url_for('privacy') }}">Privacy</a> <span>*</span></label><button class="button dark" type="submit">Send my enquiry <span>↗</span></button><p class="form-foot">* Required fields. The demo form does not send email.</p></form>{% endif %}</section>{% endblock %}
+{% extends 'base.html' %}
+{% block title %}Contact | Let’s Curry{% endblock %}
+{% block description %}Enquire about Let’s Curry products, samples, kitchen trials and business partnerships.{% endblock %}
+{% block content %}
+<section class="contact-layout wrap">
+  <div class="contact-copy"><div class="eyebrow">GET IN TOUCH</div><h1>Let’s talk about<br><em>your kitchen.</em></h1>
+    <p class="detail-summary">Tell us what you’d like to make. Our team will help with the next step.</p>
+    <div class="contact-details"><h2>Reach our team</h2>
+    {% if business_email %}<p><a href="mailto:{{ business_email }}">{{ business_email }}</a></p>{% endif %}
+    {% if business_phone %}<p><a href="tel:{{ business_phone }}">{{ business_phone }}</a></p>{% endif %}
+    {% if business_location %}<p>{{ business_location }}</p>{% endif %}
+    </div>
+  </div>
+  {% if config.get('STATIC_EXPORT') %}
+  <div class="contact-form"><p>To enquire, visit the live Let’s Curry contact page.</p><a class="button dark" href="https://let-s-curry-2.onrender.com/contact/">Open live contact page ↗</a></div>
+  {% else %}
+  <form class="contact-form" method="post">
+    {% if sent %}<div class="success" role="status">Thank you. Your enquiry has been sent.</div>{% endif %}
+    {% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+    {% set values = form or {} %}
+    <div class="eyebrow">YOUR ENQUIRY</div>
+    <div class="form-grid">
+      <label>Your name *<input name="name" required autocomplete="name" value="{{ values.get('name','') }}"></label>
+      <label>Company *<input name="company" required autocomplete="organization" value="{{ values.get('company','') }}"></label>
+      <label>Email *<input name="email" type="email" required autocomplete="email" value="{{ values.get('email','') }}"></label>
+      <label>Country / city<input name="location" autocomplete="address-level2" value="{{ values.get('location','') }}"></label>
+      <label class="full">Enquiry type<select name="enquiry" required>
+        <option value="">Choose an enquiry type</option>
+        {% for kind in enquiry_types %}<option {% if (values.get('enquiry') or request.args.get('enquiry')) == kind %}selected{% endif %}>{{ kind }}</option>{% endfor %}
+      </select></label>
+      <label class="full">Product<select name="product">
+        <option value="">Choose a product</option>
+        {% for slug, p in catalogue.items() %}<option value="{{ slug }}" {% if selected == slug %}selected{% endif %}>{{ p.name }}</option>{% endfor %}
+      </select></label>
+      <label class="full">Your message *<textarea name="message" rows="5" required>{{ values.get('message','') }}</textarea></label>
+    </div>
+    <label class="privacy-check"><input type="checkbox" required> I agree to the use of these details to respond to my enquiry. <a href="{{ url_for('privacy') }}">Privacy</a></label>
+    <button class="button dark" type="submit">Send my enquiry ↗</button>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}

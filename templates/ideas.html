@@ -1,1 +1,10 @@
-{% extends 'base.html' %}{% block title %}Kitchen Ideas | Let’s Curry{% endblock %}{% block content %}<section class="page-hero wrap"><div class="eyebrow"><i></i> FROM OUR KITCHEN TO YOURS</div><h1>Good food loves<br><em>a little imagination.</em></h1><p>Easy starting points for the flavours you want to put on your menu.</p></section><section class="idea-list wrap">{% for idea in ideas %}<a class="idea-card" href="{{ url_for('idea',slug=idea.slug) }}"><div class="idea-card-image idea-photo-{{ loop.index }}"><span>{{ '%02d'|format(loop.index) }} / 03</span></div><div class="idea-card-copy"><div class="eyebrow">{{ idea.kind }}</div><h2>{{ idea.title }}</h2><p>{{ idea.text }}</p><span class="under-link">See the idea ↗</span></div></a>{% endfor %}</section><section class="closing"><div class="wrap closing-inner"><span class="closing-star">✳</span><div><div class="eyebrow">YOUR KITCHEN, YOUR CALL</div><h2>Have an idea<br><em>of your own?</em></h2></div><a class="button cream" href="{{ url_for('contact') }}">Let’s talk <span>↗</span></a></div></section>{% endblock %}
+{% extends 'base.html' %}
+{% block title %}Kitchen Ideas | Let’s Curry{% endblock %}
+{% block description %}Discover serving ideas using Let’s Curry products in professional kitchens.{% endblock %}
+{% block content %}
+<section class="page-hero wrap"><div class="eyebrow">CHEF LAB</div><h1>Kitchen Ideas</h1><p>Explore dishes and applications for your menu.</p></section>
+<section class="idea-list wrap">{% for idea in ideas %}
+<a class="idea-card" href="{{ url_for('idea', slug=idea.slug) }}"><img class="idea-img" src="{{ url_for('static', filename=idea.image) }}" alt="{{ idea.title }}" loading="lazy" decoding="async">
+<div class="idea-card-copy"><div class="eyebrow">{{ idea.kind }}</div><h2>{{ idea.title }}</h2><p>{{ idea.text }}</p><span class="under-link">See the idea ↗</span></div></a>
+{% endfor %}</section>
+{% endblock %}

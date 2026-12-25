@@ -9,3 +9,18 @@ _records = [
 ]
 PRODUCTS = {slug: {'slug':slug,'name':name,'summary':summary,'description':description,'number':f'{i:02d}', 'category':'CURRIES & SAUCES', 'pack':'Pack size: add approved specification','ingredients':'Ingredients: add approved product record','allergens':'Allergens: confirm from approved product record','storage':'Storage and shelf life: follow the approved product record'} for i,(slug,name,summary,description) in enumerate(_records,1)}
 
+# Suggested menu applications. Technical details require the approved product sheet.
+_details = {
+    "tomato-makhani": ("Curry bases and gravies", "Smooth, rich tomato and butter notes", ["Butter-style curries", "Vegetable curries"]),
+    "onion-tomato-gravy": ("Curry bases and gravies", "Savoury onion and tomato", ["Restaurant curries", "Vegetable gravies"]),
+    "szechwan-sauce": ("Global sauces", "Chilli and garlic heat", ["Stir-fried noodles", "Wok vegetables"]),
+    "korean-bbq-sauce": ("Global sauces", "Sweet, smoky and sticky", ["Grilled dishes", "Barbecue glazes"]),
+    "green-chutney": ("Chutneys and accompaniments", "Fresh, bright herb notes", ["Starter dips", "Wraps and snacks"]),
+    "dal-makhani": ("Ready-to-serve solutions", "Creamy, earthy lentil richness", ["Dal with rice", "Dal with flatbread"]),
+}
+for slug, product in PRODUCTS.items():
+    category, profile, applications = _details[slug]
+    product.update(category=category, flavour=profile, applications=applications,
+                   image=f"{slug}.jpg", preparation=None, specification=None,
+                   pack=None, ingredients=None, allergens=None, storage=None)
+

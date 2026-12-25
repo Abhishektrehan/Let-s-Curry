@@ -1,1 +1,16 @@
-{% extends 'base.html' %}{% block title %}{{ idea.title }} | Let’s Curry{% endblock %}{% block content %}<div class="breadcrumbs wrap"><a href="{{ url_for('home') }}">Home</a><span>/</span><a href="{{ url_for('ideas') }}">Kitchen Ideas</a><span>/</span>{{ idea.title }}</div><section class="idea-detail wrap"><div class="idea-detail-photo idea-photo-{{ {'indian-curry':1,'szechwan-noodles':2,'green-chutney':3}[idea.slug] }}"><span class="eyebrow">{{ idea.kind }}</span></div><div class="idea-detail-copy"><div class="eyebrow">A LITTLE KITCHEN INSPIRATION</div><h1>{{ idea.title }}<em>.</em></h1><p class="detail-summary">{{ idea.text }}</p><h3>A simple way to start</h3><ol>{% for s in idea.steps %}<li>{{ s }}</li>{% endfor %}</ol><p>Cooking times and seasoning depend on your kitchen and ingredients. Check the approved product instructions for pack details.</p><a class="button dark" href="{{ url_for('product',slug=({'Tomato Makhani':'tomato-makhani','Szechwan Sauce':'szechwan-sauce','Green Chutney':'green-chutney'}[idea.product])) }}">Meet {{ idea.product }} <span>↗</span></a></div></section>{% endblock %}
+{% extends 'base.html' %}
+{% block title %}{{ idea.title }} | Let’s Curry{% endblock %}
+{% block description %}{{ idea.text }}{% endblock %}
+{% block content %}
+<div class="breadcrumbs wrap"><a href="{{ url_for('ideas') }}">Kitchen Ideas</a> / {{ idea.title }}</div>
+<section class="idea-detail wrap">
+  <img class="idea-img" src="{{ url_for('static', filename=idea.image) }}" alt="{{ idea.title }}">
+  <div class="idea-detail-copy"><div class="eyebrow">{{ idea.kind }}</div><h1>{{ idea.title }}</h1><p class="detail-summary">{{ idea.text }}</p>
+    <p>Product used <a class="under-link" href="{{ url_for('product', slug=idea.product) }}">{{ catalogue[idea.product].name }} ↗</a></p>
+    {% if idea.ingredients %}<h2>Ingredients and quantities</h2><ul>{% for item in idea.ingredients %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}
+    {% if idea.time %}<p>Preparation time {{ idea.time }}</p>{% endif %}
+    {% if idea.portions %}<p>Portions {{ idea.portions }}</p>{% endif %}
+    <h2>Serving method</h2><ol>{% for step in idea.steps %}<li>{{ step }}</li>{% endfor %}</ol>
+  </div>
+</section>
+{% endblock %}
