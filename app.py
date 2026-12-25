@@ -12,28 +12,28 @@ IDEAS = [
 @app.get('/')
 def home(): return render_template('home.html', products=list(PRODUCTS.values()))
 
-@app.get('/products')
+@app.get('/products/')
 def products(): return render_template('products.html', products=list(PRODUCTS.values()))
 
-@app.get('/products/<slug>')
+@app.get('/products/<slug>/')
 def product(slug):
     item = PRODUCTS.get(slug)
     if not item: abort(404)
     return render_template('product.html', product=item)
 
-@app.get('/kitchen-ideas')
+@app.get('/kitchen-ideas/')
 def ideas(): return render_template('ideas.html', ideas=IDEAS)
 
-@app.get('/kitchen-ideas/<slug>')
+@app.get('/kitchen-ideas/<slug>/')
 def idea(slug):
     item = next((x for x in IDEAS if x['slug'] == slug), None)
     if not item: abort(404)
     return render_template('idea.html', idea=item)
 
-@app.get('/about')
+@app.get('/about/')
 def about(): return render_template('about.html')
 
-@app.route('/contact', methods=['GET','POST'])
+@app.route('/contact/', methods=['GET','POST'])
 def contact():
     sent = False
     if request.method == 'POST':
@@ -45,7 +45,7 @@ def contact():
         sent = True
     return render_template('contact.html', sent=sent)
 
-@app.get('/privacy')
+@app.get('/privacy/')
 def privacy(): return render_template('privacy.html')
 
 @app.errorhandler(404)
