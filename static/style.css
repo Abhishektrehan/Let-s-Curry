@@ -28,3 +28,17 @@ body{background:#ffffff}.footer{background:#ffffff}
 
 .hero-copy>.eyebrow{font-family:'Lobster',cursive;font-size:18px;letter-spacing:.02em;font-weight:400}@media(max-width:480px){.hero-copy>.eyebrow{font-size:16px}}
 .hero-video{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.hero-image{overflow:hidden}.hero-image:after{z-index:1}.image-stamp,.image-caption{z-index:2}
+/* Larger catalogue cards */
+.product-grid-page .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 26px}
+.product-grid-page .product-photo{height:clamp(320px,32vw,460px);background-size:cover}
+.product-grid-page .photo-label{font-size:10px}
+.product-grid-page .photo-label b{font-size:32px}
+.product-grid-page .product-caption{font-size:20px;padding-top:14px}
+.product-grid-page .card-desc{font-size:16px;line-height:1.5;margin-top:6px}
+@media(max-width:600px){
+  .product-grid-page .product-grid{grid-template-columns:1fr;gap:25px}
+  .product-grid-page .product-photo{height:300px}
+  .product-grid-page .photo-label b{font-size:26px}
+  .product-grid-page .product-caption{font-size:18px}
+  .product-grid-page .card-desc{font-size:14px}
+}
