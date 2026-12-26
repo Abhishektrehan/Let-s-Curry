@@ -21,7 +21,7 @@ _details = {
 for slug, product in PRODUCTS.items():
     category, profile, applications = _details[slug]
     product.update(category=category, flavour=profile, applications=applications,
-                   image=f"{slug}.jpg", preparation=None, specification=None,
+                   image=f"{slug}-palette.jpg", preparation=None, specification=None,
                    pack=None, ingredients=None, allergens=None, storage=None,
                    packaging_image=None, application_image=None)
 
