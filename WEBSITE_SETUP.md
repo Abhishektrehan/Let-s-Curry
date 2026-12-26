@@ -13,13 +13,12 @@ Set these environment variables on the Flask hosting service to enable delivery.
 | LINKEDIN_URL | Approved LinkedIn page URL |
 | INSTAGRAM_URL | Approved Instagram page URL |
 | FACEBOOK_URL | Approved Facebook page URL |
-| MAIL_HOST | Business email provider’s SMTP host |
-| MAIL_PORT | Provider’s SMTP SSL port, default 465 |
-| MAIL_FROM | Approved sender address |
-| MAIL_USER | Mail account username |
-| MAIL_PASSWORD | Mail account password |
+| BREVO_API_KEY | Brevo transactional email API key |
+| MAIL_FROM | Sender address verified in Brevo |
 
-The form sends the enquiry to the business inbox and attempts an acknowledgement to the customer. Without mail settings it reports a delivery error. Confirm delivery with the business inbox after configuration.
+The form sends the enquiry to the business inbox through Brevo’s HTTPS API and attempts an acknowledgement to the customer. Use an API key from Brevo, not an SMTP key. Without the required settings it reports a delivery error. Confirm delivery with the business inbox after configuration.
+
+In Render, set `BREVO_API_KEY`, `MAIL_FROM` and `BUSINESS_EMAIL` in the service environment, then redeploy. Verify the sender in Brevo first. Check Brevo’s transactional email logs and the recipient inboxes after a live enquiry.
 
 GitHub Pages links to the Render contact page for submissions. Keep the Render service running for enquiries.
 

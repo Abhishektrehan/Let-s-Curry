@@ -1,10 +1,9 @@
 import os
-import smtplib
 import csv
+import json
 from io import StringIO
 from datetime import datetime
-from email.message import EmailMessage
-from urllib.parse import urlsplit
+from urllib.request import Request, urlopen
 from xml.etree.ElementTree import Element, SubElement, tostring
 
 from flask import Flask, Response, abort, render_template, request, url_for
@@ -82,34 +81,44 @@ def about():
     return render_template("about.html", story=STORY, approach=APPROACH, team=TEAM)
 
 
-def deliver_enquiry(form):
-    """Deliver to the configured business inbox and acknowledge the sender."""
-    host = os.environ.get("MAIL_HOST")
+def send_email(to, subject, text, reply_to=None):
+    """Send a transactional email through Brevo over HTTPS."""
     sender = os.environ.get("MAIL_FROM")
+    api_key = os.environ.get("BREVO_API_KEY")
+    if not sender or not api_key:
+        raise RuntimeError("Brevo email delivery is not configured")
+    data = {
+        "sender": {"email": sender, "name": "Let’s Curry"},
+        "to": [{"email": to}],
+        "subject": subject,
+        "textContent": text,
+    }
+    if reply_to:
+        data["replyTo"] = {"email": reply_to}
+    req = Request(
+        "https://api.brevo.com/v3/smtp/email",
+        data=json.dumps(data).encode("utf-8"),
+        headers={"api-key": api_key, "Content-Type": "application/json"},
+        method="POST",
+    )
+    with urlopen(req, timeout=20) as response:
+        response.read()
+
+
+def deliver_enquiry(form):
+    """Deliver to the business inbox and attempt a customer acknowledgement."""
     recipient = app.config["BUSINESS_EMAIL"]
-    if not all((host, sender, recipient)):
+    if not recipient:
         raise RuntimeError("Business email delivery is not configured")
-    message = EmailMessage()
-    message["From"] = sender
-    message["To"] = recipient
-    message["Reply-To"] = form["email"]
-    message["Subject"] = "Let’s Curry business enquiry"
-    message.set_content("\n".join(f"{key}: {form.get(key, '')}" for key in
-                                  ("name", "company", "email", "location", "enquiry", "product", "message")))
-    acknowledgement = EmailMessage()
-    acknowledgement["From"] = sender
-    acknowledgement["To"] = form["email"]
-    acknowledgement["Subject"] = "Your Let’s Curry enquiry"
-    acknowledgement.set_content("Thank you for contacting Let’s Curry. Our team has received your enquiry.")
-    with smtplib.SMTP_SSL(host, int(os.environ.get("MAIL_PORT", "465")), timeout=20) as mail:
-        if os.environ.get("MAIL_USER"):
-            mail.login(os.environ["MAIL_USER"], os.environ.get("MAIL_PASSWORD", ""))
-        mail.send_message(message)
-        try:
-            mail.send_message(acknowledgement)
-        except (OSError, smtplib.SMTPException):
-            app.logger.exception("Enquiry received but acknowledgement delivery failed")
-            return False
+    body = "\n".join(f"{key}: {form.get(key, '')}" for key in
+                     ("name", "company", "email", "location", "enquiry", "product", "message"))
+    send_email(recipient, "Let’s Curry business enquiry", body, form["email"])
+    try:
+        send_email(form["email"], "Your Let’s Curry enquiry",
+                   "Thank you for contacting Let’s Curry. Our team has received your enquiry.")
+    except (OSError, RuntimeError, ValueError):
+        app.logger.exception("Enquiry received but acknowledgement delivery failed")
+        return False
     return True
 
 
@@ -126,7 +135,7 @@ def contact():
                                    error="Please complete the required fields with a valid email."), 400
         try:
             acknowledged = deliver_enquiry(form)
-        except (OSError, smtplib.SMTPException, RuntimeError, ValueError):
+        except (OSError, RuntimeError, ValueError):
             app.logger.exception("Enquiry delivery failed")
             return render_template("contact.html", selected=selected, form=form,
                                    error="We couldn’t complete delivery. Please try again later."), 503
