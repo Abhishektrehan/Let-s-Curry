@@ -1,0 +1,66 @@
+"""Chef Lab recipes. Add a record here to create a card and detail page.
+
+Quantities and timings are suggested test recipes for chef review.
+"""
+IDEAS = [
+    {
+        "slug": "indian-curry",
+        "title": "A comforting curry",
+        "kind": "INDIAN CURRY",
+        "product": "tomato-makhani",
+        "image": "finished-tomato-curry.jpg",
+        "image_alt": "Creamy tomato curry served with rice",
+        "text": "A simple tomato curry served with basmati rice.",
+        "ingredients": ["300 g Tomato Makhani", "250 g cooked vegetables",
+                        "300 g cooked basmati rice", "1 tbsp chopped coriander"],
+        "time": 20,
+        "portions": 2,
+        "steps": [
+            "Warm the Tomato Makhani according to the pack directions.",
+            "Add the cooked vegetables and heat through.",
+            "Serve with warm rice and finish with coriander.",
+        ],
+        "video": None,
+        "menu_idea": "Serve as a lunch bowl with seasonal vegetables.",
+    },
+    {
+        "slug": "szechwan-noodles",
+        "title": "A lively noodle bowl",
+        "kind": "SAUCE APPLICATION",
+        "product": "szechwan-sauce",
+        "image": "szechwan-noodles.jpg",
+        "image_alt": "Szechwan noodles with peppers and spring onions",
+        "text": "A bowl of stir-fried noodles with crisp vegetables and Szechwan Sauce.",
+        "ingredients": ["200 g cooked noodles", "120 g sliced peppers",
+                        "2 tbsp Szechwan Sauce", "1 tsp cooking oil",
+                        "1 sliced spring onion"],
+        "time": 15,
+        "portions": 2,
+        "steps": [
+            "Heat the oil in a wok and stir-fry the peppers until tender.",
+            "Add the cooked noodles and Szechwan Sauce. Toss until hot.",
+            "Finish with sliced spring onion and serve.",
+        ],
+        "video": None,
+        "menu_idea": "Offer the bowl with a choice of seasonal vegetables.",
+    },
+    {
+        "slug": "green-chutney",
+        "title": "Samosas with green chutney",
+        "kind": "DIP & FINISH",
+        "product": "green-chutney",
+        "image": "samosa-chutney.jpg",
+        "image_alt": "Golden samosas with a small bowl of green chutney",
+        "text": "A starter plate of vegetable samosas with fresh green chutney.",
+        "ingredients": ["4 vegetable samosas", "60 g Green Chutney"],
+        "time": 15,
+        "portions": 2,
+        "steps": [
+            "Prepare the samosas according to their pack directions.",
+            "Spoon the Green Chutney into a small serving dish.",
+            "Plate the warm samosas alongside the chutney.",
+        ],
+        "video": None,
+        "menu_idea": "Serve as a sharing starter with extra chutney on the side.",
+    },
+]

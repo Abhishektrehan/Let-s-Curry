@@ -22,5 +22,14 @@ for slug, product in PRODUCTS.items():
     category, profile, applications = _details[slug]
     product.update(category=category, flavour=profile, applications=applications,
                    image=f"{slug}.jpg", preparation=None, specification=None,
-                   pack=None, ingredients=None, allergens=None, storage=None)
+                   pack=None, ingredients=None, allergens=None, storage=None,
+                   packaging_image=None, application_image=None)
+
+# Illustrative finished dishes. Add approved packaging filenames when supplied.
+for slug, image in {
+    "tomato-makhani": "finished-tomato-curry.jpg",
+    "szechwan-sauce": "szechwan-noodles.jpg",
+    "green-chutney": "samosa-chutney.jpg",
+}.items():
+    PRODUCTS[slug]["application_image"] = image
 

@@ -15,7 +15,10 @@
   <div class="contact-form"><p>To enquire, visit the live Let’s Curry contact page.</p><a class="button dark" href="https://let-s-curry-2.onrender.com/contact/">Open live contact page ↗</a></div>
   {% else %}
   <form class="contact-form" method="post">
-    {% if sent %}<div class="success" role="status">Thank you. Your enquiry has been sent.</div>{% endif %}
+    {% if sent %}<div class="success" role="status">
+      Thank you. Your enquiry has been sent.
+      {% if acknowledged %}An acknowledgement has been sent to your email address.{% else %}We couldn’t send the email acknowledgement.{% endif %}
+    </div>{% endif %}
     {% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
     {% set values = form or {} %}
     <div class="eyebrow">YOUR ENQUIRY</div>

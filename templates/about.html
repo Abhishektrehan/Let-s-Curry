@@ -1,20 +1,45 @@
 {% extends 'base.html' %}
 {% block title %}About Us | Let’s Curry{% endblock %}
-{% block description %}Learn how Let’s Curry supports foodservice teams with curries, sauces and kitchen applications.{% endblock %}
+{% block description %}Discover Let’s Curry’s approach to foodservice, product development and kitchen partnerships.{% endblock %}
 {% block content %}
 <section class="about-hero wrap">
-  <div class="about-copy"><div class="eyebrow">ABOUT LET’S CURRY</div><h1>Food brings<br>us <em>together.</em></h1>
-    <p class="detail-summary">Let’s Curry works with food businesses to explore curries, sauces and kitchen solutions for their menus.</p>
-    <p>We welcome conversations with foodservice teams about product selection and kitchen trials.</p>
+  <div class="about-copy">
+    <div class="eyebrow">ABOUT LET’S CURRY</div>
+    <h1>Food brings<br>us <em>together.</em></h1>
+    <p class="detail-summary">{{ story }}</p>
     <a class="button dark" href="{{ url_for('contact') }}">Get in touch ↗</a>
   </div>
-  <div class="about-photo"><img src="{{ url_for('static', filename='culinary-kitchen.jpg') }}" alt="Chefs discussing curry in a commercial development kitchen" loading="lazy" decoding="async"></div>
+  <figure class="about-photo">
+    <img src="{{ url_for('static', filename='culinary-kitchen.jpg') }}" alt="Illustrative commercial kitchen scene with chefs discussing curry" decoding="async">
+    <figcaption>Illustrative culinary development scene</figcaption>
+  </figure>
 </section>
-<section class="about-values"><div class="wrap"><div class="eyebrow">OUR APPROACH</div><h2>Working with your kitchen</h2>
-  <div class="value-grid">
-    <article><h3>Foodservice needs</h3><p>Tell us about your menu and how your kitchen works.</p></article>
-    <article><h3>Product development</h3><p>Discuss flavours and applications for your dishes.</p></article>
-    <article><h3>Quality and partnerships</h3><p>Request current product information and arrange a conversation with the team.</p></article>
+<section class="about-values">
+  <div class="wrap">
+    <div class="eyebrow">HOW WE WORK</div>
+    <h2>Our approach to foodservice</h2>
+    <div class="value-grid">
+      {% for item in approach %}
+      <article><h3>{{ item.title }}</h3><p>{{ item.text }}</p></article>
+      {% endfor %}
+    </div>
   </div>
+</section>
+{% if team %}
+<section class="wrap team-section">
+  <div class="eyebrow">OUR PEOPLE</div><h2>Meet the team</h2>
+  <div class="team-grid">
+    {% for person in team %}
+    <article>
+      {% if person.photo %}<img src="{{ url_for('static', filename=person.photo) }}" alt="{{ person.name }}" loading="lazy" decoding="async">{% endif %}
+      <h3>{{ person.name }}</h3><p class="team-role">{{ person.role }}</p><p>{{ person.bio }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+<section class="closing"><div class="wrap closing-inner">
+  <div><div class="eyebrow">WORK WITH US</div><h2>Let’s talk about<br><em>your kitchen.</em></h2></div>
+  <a class="button cream" href="{{ url_for('contact', enquiry='Arrange a kitchen trial') }}">Arrange a kitchen trial ↗</a>
 </div></section>
 {% endblock %}

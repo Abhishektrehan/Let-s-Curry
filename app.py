@@ -1,11 +1,16 @@
 import os
 import smtplib
+import csv
+from io import StringIO
+from datetime import datetime
 from email.message import EmailMessage
 from urllib.parse import urlsplit
 from xml.etree.ElementTree import Element, SubElement, tostring
 
 from flask import Flask, Response, abort, render_template, request, url_for
 from products import PRODUCTS
+from recipes import IDEAS
+from company import STORY, APPROACH, TEAM
 
 app = Flask(__name__)
 app.config.update(
@@ -14,42 +19,26 @@ app.config.update(
     BUSINESS_PHONE=os.environ.get("BUSINESS_PHONE", ""),
     BUSINESS_LOCATION=os.environ.get("BUSINESS_LOCATION", ""),
     SOCIAL_URL=os.environ.get("SOCIAL_URL", ""),
+    LINKEDIN_URL=os.environ.get("LINKEDIN_URL", ""),
+    INSTAGRAM_URL=os.environ.get("INSTAGRAM_URL", ""),
+    FACEBOOK_URL=os.environ.get("FACEBOOK_URL", ""),
     GOOGLE_SITE_VERIFICATION=os.environ.get("GOOGLE_SITE_VERIFICATION", ""),
     ANALYTICS_ID=os.environ.get("ANALYTICS_ID", ""),
 )
 
-# Editorial suggestions. Add approved recipe quantities, times and portions here.
-IDEAS = [
-    dict(slug="indian-curry", title="A comforting curry", kind="INDIAN CURRY",
-         product="tomato-makhani", image="finished-tomato-curry.jpg",
-         text="A serving idea for a smooth tomato curry base.",
-         ingredients=[], time=None, portions=None,
-         steps=["Warm the Tomato Makhani base according to the pack directions.",
-                "Add your chosen cooked vegetables or protein.",
-                "Finish to taste and serve with rice or bread."]),
-    dict(slug="szechwan-noodles", title="A lively noodle bowl", kind="SAUCE APPLICATION",
-         product="szechwan-sauce", image="szechwan-noodles.jpg",
-         text="A bowl of stir-fried noodles with crisp vegetables and Szechwan Sauce.",
-         ingredients=[], time=None, portions=None,
-         steps=["Cook noodles and prepare vegetables.",
-                "Toss the vegetables and noodles with Szechwan Sauce in a hot pan.",
-                "Finish with spring onion and serve."]),
-    dict(slug="green-chutney", title="A bright finishing touch", kind="DIP & FINISH",
-         product="green-chutney", image="samosa-chutney.jpg",
-         text="Serve Green Chutney alongside snacks, wraps or grilled dishes.",
-         ingredients=[], time=None, portions=None,
-         steps=["Spoon the chutney into a serving dish.",
-                "Pair with snacks or wraps.",
-                "Follow the approved pack directions for storage."]),
-]
 ENQUIRY_TYPES = ["Product enquiry", "Request a sample", "Arrange a kitchen trial",
                  "Distributor partnership", "General business enquiry"]
 
 
 @app.context_processor
 def site_context():
+    social_links = [(label, app.config[key]) for label, key in
+                    (("LinkedIn", "LINKEDIN_URL"), ("Instagram", "INSTAGRAM_URL"),
+                     ("Facebook", "FACEBOOK_URL"), ("Social media", "SOCIAL_URL"))
+                    if app.config[key]]
     return {"enquiry_types": ENQUIRY_TYPES, "catalogue": PRODUCTS, "all_ideas": IDEAS,
             "canonical": app.config["SITE_URL"] + request.path,
+            "copyright_year": datetime.now().year, "social_links": social_links,
             "business_email": app.config["BUSINESS_EMAIL"],
             "business_phone": app.config["BUSINESS_PHONE"],
             "business_location": app.config["BUSINESS_LOCATION"],
@@ -90,7 +79,7 @@ def idea(slug):
 
 @app.get("/about/")
 def about():
-    return render_template("about.html")
+    return render_template("about.html", story=STORY, approach=APPROACH, team=TEAM)
 
 
 def deliver_enquiry(form):
@@ -120,6 +109,8 @@ def deliver_enquiry(form):
             mail.send_message(acknowledgement)
         except (OSError, smtplib.SMTPException):
             app.logger.exception("Enquiry received but acknowledgement delivery failed")
+            return False
+    return True
 
 
 @app.route("/contact/", methods=["GET", "POST"])
@@ -134,12 +125,12 @@ def contact():
             return render_template("contact.html", selected=selected, form=form,
                                    error="Please complete the required fields with a valid email."), 400
         try:
-            deliver_enquiry(form)
+            acknowledged = deliver_enquiry(form)
         except (OSError, smtplib.SMTPException, RuntimeError, ValueError):
             app.logger.exception("Enquiry delivery failed")
             return render_template("contact.html", selected=selected, form=form,
                                    error="We couldn’t complete delivery. Please try again later."), 503
-        return render_template("contact.html", selected="", sent=True)
+        return render_template("contact.html", selected="", sent=True, acknowledged=acknowledged)
     return render_template("contact.html", selected=selected)
 
 
@@ -163,6 +154,18 @@ def sitemap():
     for path in paths:
         SubElement(SubElement(root, "url"), "loc").text = app.config["SITE_URL"] + path
     return Response(tostring(root, encoding="utf-8", xml_declaration=True), mimetype="text/xml")
+
+
+@app.get("/catalogue.csv")
+def catalogue_download():
+    output = StringIO(newline="")
+    writer = csv.writer(output)
+    writer.writerow(["Product", "Category", "Description", "Flavour", "Suggested applications"])
+    for item in PRODUCTS.values():
+        writer.writerow([item["name"], item["category"], item["summary"], item["flavour"],
+                         "; ".join(item["applications"])])
+    return Response(output.getvalue(), mimetype="text/csv",
+                    headers={"Content-Disposition": 'attachment; filename="lets-curry-catalogue.csv"'})
 
 
 @app.errorhandler(404)

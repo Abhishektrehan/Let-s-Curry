@@ -2,26 +2,74 @@
 {% block title %}{{ product.name }} | Let’s Curry{% endblock %}
 {% block description %}{{ product.summary }} Explore applications and request information about {{ product.name }}.{% endblock %}
 {% block content %}
-<div class="breadcrumbs wrap"><a href="{{ url_for('home') }}">Home</a> / <a href="{{ url_for('products') }}">Our Products</a> / {{ product.name }}</div>
+<nav class="breadcrumbs wrap" aria-label="Breadcrumb">
+  <a href="{{ url_for('home') }}">Home</a> / <a href="{{ url_for('products') }}">Our Products</a> / {{ product.name }}
+</nav>
 <section class="product-detail wrap">
-  <div class="detail-visual"><img src="{{ url_for('static', filename=product.image) }}" alt="Illustrative serving of {{ product.name }}"></div>
-  <div class="detail-copy"><div class="eyebrow">{{ product.category }}</div><h1>{{ product.name }}</h1><p class="detail-summary">{{ product.summary }}</p><p>{{ product.description }}</p>
-  <div class="specs">
-    <div><h3>Flavour profile</h3><p>{{ product.flavour }}</p></div>
-    <div><h3>Suggested applications</h3><p>{{ product.applications|join(', ') }}</p></div>
-    {% for label, value in [('Pack sizes',product.pack),('Preparation',product.preparation),('Ingredients',product.ingredients),('Allergens',product.allergens),('Storage and shelf life',product.storage)] %}
-    <div><h3>{{ label }}</h3><p>{{ value or 'Request the approved product specification from our team.' }}</p></div>
-    {% endfor %}
+  <div class="product-gallery">
+    <div class="detail-visual"><img src="{{ url_for('static', filename=product.image) }}" alt="Illustrative serving of {{ product.name }}"></div>
+    {% if product.packaging_image or product.application_image %}
+    <div class="gallery-extras">
+      {% if product.packaging_image %}<figure><img src="{{ url_for('static', filename=product.packaging_image) }}" alt="{{ product.name }} packaging" loading="lazy"><figcaption>Product packaging</figcaption></figure>{% endif %}
+      {% if product.application_image %}<figure><img src="{{ url_for('static', filename=product.application_image) }}" alt="Finished dish using {{ product.name }}" loading="lazy"><figcaption>Serving application</figcaption></figure>{% endif %}
+    </div>
+    {% endif %}
   </div>
-  {% if product.specification %}<a class="under-link" href="{{ url_for('static', filename=product.specification) }}" download>Download specification</a>{% endif %}
-  {% if config.get('STATIC_EXPORT') %}
-  <a class="button dark" href="https://let-s-curry-2.onrender.com/contact/?product={{ product.slug }}&amp;enquiry=Product%20enquiry">Ask about this product ↗</a>
-  <a class="under-link" href="https://let-s-curry-2.onrender.com/contact/?product={{ product.slug }}&amp;enquiry=Request%20a%20sample">Request a sample ↗</a>
-  {% else %}
-  <a class="button dark" href="{{ url_for('contact', product=product.slug, enquiry='Product enquiry') }}">Ask about this product ↗</a>
-  <a class="under-link" href="{{ url_for('contact', product=product.slug, enquiry='Request a sample') }}">Request a sample ↗</a>
-  {% endif %}
+  <div class="detail-copy">
+    <div class="eyebrow">{{ product.category }}</div>
+    <h1>{{ product.name }}</h1>
+    <p class="detail-summary">{{ product.summary }}</p>
+    <p>{{ product.description }}</p>
+    <div class="product-highlights">
+      <section><h2>Flavour profile</h2><p>{{ product.flavour }}</p></section>
+      <section><h2>Recommended applications</h2>
+        <ul>{% for application in product.applications %}<li>{{ application }}</li>{% endfor %}</ul>
+      </section>
+    </div>
+    <div class="product-actions">
+      {% if config.get('STATIC_EXPORT') %}
+      <a class="under-link" href="https://let-s-curry-2.onrender.com/contact/?product={{ product.slug }}&amp;enquiry=Product%20enquiry">Ask about this product ↗</a>
+      <a class="button dark" href="https://let-s-curry-2.onrender.com/contact/?product={{ product.slug }}&amp;enquiry=Request%20a%20sample">Request a sample ↗</a>
+      {% else %}
+      <a class="under-link" href="{{ url_for('contact', product=product.slug, enquiry='Product enquiry') }}">Ask about this product ↗</a>
+      <a class="button dark" href="{{ url_for('contact', product=product.slug, enquiry='Request a sample') }}">Request a sample ↗</a>
+      {% endif %}
+      {% if product.specification %}
+      <a class="under-link" href="{{ url_for('static', filename=product.specification) }}" download>Download product specification ↓</a>
+      {% endif %}
+    </div>
   </div>
 </section>
-{% if related %}<section class="wrap catalogue-group"><h2>Related Kitchen Ideas</h2>{% for item in related %}<p><a class="under-link" href="{{ url_for('idea', slug=item.slug) }}">{{ item.title }} ↗</a></p>{% endfor %}</section>{% endif %}
+<section class="product-information">
+  <div class="wrap">
+    <div class="eyebrow">PRODUCT DETAILS</div>
+    <h2>Technical information</h2>
+    <div class="information-grid">
+      {% for label, value in [('Available pack sizes',product.pack),('Preparation instructions',product.preparation),('Ingredients',product.ingredients),('Allergens',product.allergens),('Storage and shelf life',product.storage)] %}
+      <article><h3>{{ label }}</h3><p>{{ value or 'Request the approved product specification for this information.' }}</p></article>
+      {% endfor %}
+    </div>
+    {% if not product.specification %}
+    <p class="spec-request">
+      {% if config.get('STATIC_EXPORT') %}
+      <a class="under-link" href="https://let-s-curry-2.onrender.com/contact/?product={{ product.slug }}&amp;enquiry=Product%20enquiry">Request the product specification ↗</a>
+      {% else %}
+      <a class="under-link" href="{{ url_for('contact', product=product.slug, enquiry='Product enquiry') }}">Request the product specification ↗</a>
+      {% endif %}
+    </p>
+    {% endif %}
+  </div>
+</section>
+{% if related %}
+<section class="wrap related-ideas">
+  <div class="eyebrow">KITCHEN IDEAS</div><h2>Related applications</h2>
+  <div class="related-grid">{% for item in related %}
+    <a class="idea-card" href="{{ url_for('idea', slug=item.slug) }}">
+      <img class="idea-img" src="{{ url_for('static', filename=item.image) }}" alt="{{ item.title }}" loading="lazy" decoding="async">
+      <div class="idea-card-copy"><h3>{{ item.title }}</h3><p>{{ item.text }}</p><span class="under-link">View idea ↗</span></div>
+    </a>
+  {% endfor %}</div>
+</section>
+{% endif %}
+<div class="product-next"><div class="wrap"><a class="under-link" href="{{ url_for('products') }}">← Back to all products</a></div></div>
 {% endblock %}

@@ -2,9 +2,22 @@
 {% block title %}Our Products | Let’s Curry{% endblock %}
 {% block description %}Explore Let’s Curry’s curry bases, global sauces and chutneys for professional kitchens.{% endblock %}
 {% block content %}
-<section class="page-hero wrap"><div class="eyebrow">THE LINE-UP</div><h1>Our products</h1><p>Explore the range by category and discover suggested menu applications.</p></section>
+<section class="page-hero wrap"><div class="eyebrow">THE LINE-UP</div><h1>Our products</h1><p>Explore the range by category and discover suggested menu applications.</p>
+  <a class="under-link" href="{{ url_for('catalogue_download') }}" download>Download product catalogue (CSV) ↓</a>
+</section>
+{% set categories = products|groupby('category') %}
+{% if categories %}
+<nav class="catalogue-nav wrap" aria-label="Product categories">
+  {% for category, group in categories %}
+  <a href="#category-{{ category|lower|replace(' ', '-') }}">{{ category }}</a>
+  {% endfor %}
+</nav>
+{% endif %}
 {% for category, group in products|groupby('category') %}
-<section class="wrap catalogue-group"><h2>{{ category }}</h2><div class="product-grid">{% for p in group %}{% include 'product_card.html' %}{% endfor %}</div></section>
+<section class="wrap catalogue-group" id="category-{{ category|lower|replace(' ', '-') }}">
+  <div class="catalogue-heading"><h2>{{ category }}</h2><span>{{ group|length }} {{ 'product' if group|length == 1 else 'products' }}</span></div>
+  <div class="product-grid">{% for p in group %}{% include 'product_card.html' %}{% endfor %}</div>
+</section>
 {% endfor %}
 <section class="closing"><div class="wrap closing-inner"><h2>Need help choosing?</h2><a class="button cream" href="{{ url_for('contact') }}">Ask our team ↗</a></div></section>
 {% endblock %}

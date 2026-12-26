@@ -1,9 +1,9 @@
 <a class="product-card" href="{{ url_for('product', slug=p.slug) }}">
   <div class="product-photo">
-    <img src="{{ url_for('static', filename=p.image) }}" alt="{{ p.name }}" loading="lazy" decoding="async">
+    <img src="{{ url_for('static', filename=p.image) }}" alt="Illustrative serving of {{ p.name }}" width="1024" height="1024" {% if request.endpoint == 'products' and p.number == '01' %}loading="eager" fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %}>
     <span class="card-number">{{ p.number }} / 06</span><span class="card-arrow">↗</span>
   </div>
-  <div class="product-caption"><span>{{ p.name }}</span><span>↗</span></div>
+  <div class="product-caption"><h3>{{ p.name }}</h3><span aria-hidden="true">↗</span></div>
   <p class="card-desc">{{ p.summary }}</p>
-  <p class="card-applications">{{ p.applications|join(' · ') }}</p>
+  {% if p.applications %}<p class="card-applications"><span>Suggested uses</span> {{ p.applications|join(' · ') }}</p>{% endif %}
 </a>

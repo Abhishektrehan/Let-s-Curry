@@ -19,7 +19,7 @@
   <script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"Product","name":product.name,"description":product.summary,"url":canonical,"image":config.SITE_URL ~ "/static/" ~ product.image}|tojson }}</script>
   {% endif %}
   {% if idea is defined %}
-  <script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"Recipe","name":idea.title,"description":idea.text,"url":canonical,"image":config.SITE_URL ~ "/static/" ~ idea.image,"recipeInstructions":idea.steps}|tojson }}</script>
+  <script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"Recipe","name":idea.title,"description":idea.text,"url":canonical,"image":config.SITE_URL ~ "/static/" ~ idea.image,"recipeInstructions":idea.steps,"recipeIngredient":idea.ingredients,"prepTime":("PT" ~ idea.time ~ "M") if idea.time else none,"recipeYield":idea.portions}|tojson }}</script>
   {% endif %}
 </head>
 <body>
@@ -44,16 +44,19 @@
   <div class="wrap footer-main">
     <div><a class="lc-lockup" href="{{ url_for('home') }}"><div class="lc-logo"><img src="{{ url_for('static', filename='logo.png') }}" alt="Let’s Curry logo"></div><img class="lc-tag" src="{{ url_for('static', filename='tagline.png') }}" alt="No worry, let’s curry"></a></div>
     <div><small>EXPLORE</small><a href="{{ url_for('products') }}">Our Products</a><a href="{{ url_for('ideas') }}">Kitchen Ideas</a></div>
-    <div><small>COMPANY</small><a href="{{ url_for('about') }}">About Us</a><a href="{{ url_for('contact') }}">Contact</a><a href="{{ url_for('privacy') }}">Privacy</a></div>
-    <div class="footer-note"><small>CONTACT</small>
+    <div><small>COMPANY</small><a href="{{ url_for('about') }}">About Us</a><a href="{{ url_for('contact') }}">Contact</a><a href="{{ url_for('privacy') }}">Privacy policy</a></div>
+    <div class="footer-note"><small>CONTACT & LOCATION</small>
       {% if business_email %}<a href="mailto:{{ business_email }}">{{ business_email }}</a>{% endif %}
       {% if business_phone %}<a href="tel:{{ business_phone }}">{{ business_phone }}</a>{% endif %}
-      {% if business_location %}<p>{{ business_location }}</p>{% endif %}
-      {% if social_url %}<a href="{{ social_url }}">Social media ↗</a>{% endif %}
+      {% if business_location %}<p class="footer-location">{{ business_location }}</p>{% endif %}
       <a href="{{ url_for('contact') }}">Contact our team ↗</a>
+      {% if social_links %}
+      <small class="footer-social-label">FOLLOW US</small>
+      <div class="footer-socials">{% for label, link in social_links %}<a href="{{ link }}">{{ label }} ↗</a>{% endfor %}</div>
+      {% endif %}
     </div>
   </div>
-  <div class="wrap footer-bottom"><span>© 2026 Let’s Curry. All rights reserved.</span><span>Made by Abhishek Trehan</span></div>
+  <div class="wrap footer-bottom"><span>© {{ copyright_year }} Let’s Curry. All rights reserved.</span><span>Made by Abhishek Trehan</span></div>
 </footer>
 <script>
 const menuButton=document.querySelector('.menu-toggle');

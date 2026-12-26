@@ -10,6 +10,9 @@ Set these environment variables on the Flask hosting service to enable delivery.
 | BUSINESS_PHONE | Approved phone number |
 | BUSINESS_LOCATION | Approved business location |
 | SOCIAL_URL | Approved social profile URL |
+| LINKEDIN_URL | Approved LinkedIn page URL |
+| INSTAGRAM_URL | Approved Instagram page URL |
+| FACEBOOK_URL | Approved Facebook page URL |
 | MAIL_HOST | Business email provider’s SMTP host |
 | MAIL_PORT | Provider’s SMTP SSL port, default 465 |
 | MAIL_FROM | Approved sender address |
@@ -24,7 +27,7 @@ GitHub Pages links to the Render contact page for submissions. Keep the Render s
 
 Edit product records in `products.py`. The `_details` mapping supplies categories, flavour profiles and suggested applications. Set the pack, preparation, ingredients, allergens, storage and specification fields from approved records. A specification filename should refer to a file in `static/`.
 
-Edit `IDEAS` in `app.py` to add recipes. Add approved ingredient quantities, preparation time and portions when available. Replace generated imagery with approved photographs when supplied. Team profiles, business history and the approved privacy notice still require business input.
+Edit `IDEAS` in `recipes.py` to add recipes. Each record creates a card and detail page. Review the suggested quantities, preparation times and portions with a chef. Add an optional `video` filename for an MP4 in `static/` and a `menu_idea` for a menu suggestion. Replace generated imagery with approved photographs when supplied. Team profiles, business history and the approved privacy notice still require business input.
 
 ## Discovery
 
@@ -37,3 +40,13 @@ Set `ANALYTICS_ID` to the approved Google Analytics measurement ID to enable ana
 Connect the domain in the hosting dashboard and apply the DNS records supplied by the host. Domain ownership and DNS access are required. Avoid publishing both Render and Pages as separate canonical sites.
 
 For static exports, set these variables in the build environment before running `python freeze.py`.
+
+## Responsive checks
+
+With Node 22+, Chrome and the Python virtual environment installed, run
+`node scripts/responsive-audit.mjs` from the project root. The audit opens each
+sitemap page at 360, 390, 768, 1024, 1366 and 1920 pixels and checks overflow,
+headings, image alternatives, form labels, page metadata and the mobile menu.
+Set `CHROME_PATH` and `PROJECT_PYTHON` if your executables are elsewhere.
+Review keyboard use, screen readers and real mobile connection performance
+separately before launch.

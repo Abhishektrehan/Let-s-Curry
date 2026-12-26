@@ -2,9 +2,11 @@
 {% block title %}Kitchen Ideas | Let’s Curry{% endblock %}
 {% block description %}Discover serving ideas using Let’s Curry products in professional kitchens.{% endblock %}
 {% block content %}
-<section class="page-hero wrap"><div class="eyebrow">CHEF LAB</div><h1>Kitchen Ideas</h1><p>Explore dishes and applications for your menu.</p></section>
+<section class="page-hero wrap"><div class="eyebrow">CHEF LAB</div><h1>Kitchen Ideas</h1><p>Explore suggested dishes and applications for your menu.</p></section>
 <section class="idea-list wrap">{% for idea in ideas %}
-<a class="idea-card" href="{{ url_for('idea', slug=idea.slug) }}"><img class="idea-img" src="{{ url_for('static', filename=idea.image) }}" alt="{{ idea.title }}" loading="lazy" decoding="async">
-<div class="idea-card-copy"><div class="eyebrow">{{ idea.kind }}</div><h2>{{ idea.title }}</h2><p>{{ idea.text }}</p><span class="under-link">See the idea ↗</span></div></a>
+<a class="idea-card" href="{{ url_for('idea', slug=idea.slug) }}"><img class="idea-img" src="{{ url_for('static', filename=idea.image) }}" alt="{{ idea.image_alt }}" loading="lazy" decoding="async">
+<div class="idea-card-copy"><div class="eyebrow">{{ idea.kind }}</div><h2>{{ idea.title }}</h2><p>{{ idea.text }}</p>
+  <div class="recipe-meta">{% if idea.time %}<span>{{ idea.time }} min</span>{% endif %}{% if idea.portions %}<span>{{ idea.portions }} portions</span>{% endif %}</div>
+  <span class="under-link">See the recipe ↗</span></div></a>
 {% endfor %}</section>
 {% endblock %}
