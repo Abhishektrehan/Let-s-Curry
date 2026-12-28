@@ -126,6 +126,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--rust);outline-offse
 
 /* Homepage sections */
 .home-audience img,.home-chef-lab img{width:100%;aspect-ratio:1.8;object-fit:cover}
+.audience-heading{font:600 clamp(24px,2.4vw,38px)/1.25 var(--display);letter-spacing:-.04em;margin:0 0 12px}
 .audience-list{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:18px 0 0}
 .audience-list li{border:1px solid var(--line);border-radius:3px;padding:5px 10px;font-size:13px;color:var(--olive)}
 .home-range.section{padding-block:36px 52px;border-top:1px solid var(--line)}
@@ -207,3 +208,34 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--rust);outline-offse
   .catalogue-group .product-grid{grid-template-columns:1fr}
   .catalogue-group .product-photo{height:250px}
 }
+
+.range-eyebrow{font-size:18px}
+.home-section-eyebrow{font-size:18px}
+
+/* Keep the welcome banner close to the navigation and its content compact. */
+.hero.wrap{min-height:0;padding-block:8px 20px;gap:clamp(20px,3vw,48px);align-items:start}
+.hero-copy{padding-block:0}
+.hero-copy h1{margin:14px 0 12px}
+.hero .actions{margin-top:18px}
+.hero .hero-image{height:clamp(300px,29vw,450px)}
+@media(max-width:800px){
+  .hero.wrap{padding-block:8px 18px;gap:18px}
+  .hero .hero-image{height:clamp(220px,58vw,380px)}
+}
+@media(min-width:801px){
+  .hero.wrap{padding-block:4px 16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px)}
+  .hero .hero-image{height:auto;aspect-ratio:1.8}
+  .hero-copy h1{margin:12px 0 10px}
+  .hero .actions{margin-top:14px}
+}
+.feature-section.home-audience{gap:clamp(16px,2vw,32px);padding-block:12px;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);align-items:center}
+.audience-gallery{gap:8px}
+.home-audience .audience-heading{margin:0 0 4px}
+.home-audience p{margin:6px 0}
+.home-audience .audience-list{margin-top:10px;gap:6px}
+@media(max-width:800px){.feature-section.home-audience{grid-template-columns:1fr;gap:14px;padding-block:12px}}
+.home-audience .audience-gallery{gap:0}
+.home-audience .audience-gallery img{border-radius:0}
+.audience-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.audience-gallery figure{margin:0}
+.home-audience .audience-gallery img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:8px}

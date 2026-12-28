@@ -12,17 +12,26 @@
   </div>
 </section>
 <section class="feature-section wrap home-audience">
-  <img src="{{ url_for('static', filename='professional-chef.jpg') }}" alt="Professional chef plating curry in a commercial kitchen" loading="lazy" decoding="async">
-  <div><div class="eyebrow">WHO WE SERVE</div><h2>Made for busy kitchens.</h2><p>Curries, sauces and accompaniments for the teams behind every service.</p>
+  <ul class="audience-gallery" aria-label="Who we serve photos">
+    {% for image, alt in [
+      ('restaurants-audience.jpg', 'Restaurant chef plating curry'),
+      ('hotels-audience.jpg', 'Hotel chef preparing a buffet'),
+      ('caterers-audience.jpg', 'Catering chef plating dishes'),
+      ('qsr-audience.jpg', 'Quick-service chef cooking at a wok station')
+    ] %}
+    <li><figure><img src="{{ url_for('static', filename=image) }}" alt="{{ alt }}" width="640" height="640" loading="lazy" decoding="async"></figure></li>
+    {% endfor %}
+  </ul>
+  <div><h1 class="audience-heading">Who we serve </h1><h1 class="audience-heading">Made for busy kitchens.</h1><p>Curries, sauces and accompaniments for the teams behind every service.</p>
     <ul class="audience-list"><li>Restaurants</li><li>Hotels</li><li>Caterers</li><li>QSRs</li><li>Cloud kitchens</li></ul>
   </div>
 </section>
 <section class="section wrap home-range">
-  <div class="section-head"><div><div class="eyebrow">OUR RANGE</div><h2>Explore our products</h2></div><a class="under-link" href="{{ url_for('products') }}">View the full range ↗</a></div>
+  <div class="section-head"><div><div class="eyebrow range-eyebrow">OUR RANGE</div><h2>Explore our products</h2></div><a class="under-link" href="{{ url_for('products') }}">View the full range ↗</a></div>
   <div class="product-grid">{% for p in products[:3] %}{% include 'product_card.html' %}{% endfor %}</div>
 </section>
 <section class="about-values home-benefits"><div class="wrap">
-  <div class="eyebrow">WHY LET’S CURRY</div><h2>Support for your menu</h2>
+  <div class="eyebrow home-section-eyebrow">WHY LET’S CURRY</div><h2>Support for your menu</h2>
   <div class="value-grid">
     <article><h3>Product selection</h3><p>Explore bases, sauces and accompaniments for your menu.</p></article>
     <article><h3>Kitchen applications</h3><p>See serving ideas and discuss how products could fit your dishes.</p></article>
@@ -30,10 +39,10 @@
   </div>
 </div></section>
 <section class="feature-section wrap home-chef-lab">
-  <div><div class="eyebrow">KITCHEN IDEAS / CHEF LAB</div><h2>Ideas for your next menu</h2><p>Explore finished dishes and practical ways to use the range, from comforting curries to Szechwan noodles.</p><a class="under-link" href="{{ url_for('ideas') }}">Browse Kitchen Ideas ↗</a></div>
+  <div><div class="eyebrow home-section-eyebrow">KITCHEN IDEAS / CHEF LAB</div><h2>Ideas for your next menu</h2><p>Explore finished dishes and practical ways to use the range, from comforting curries to Szechwan noodles.</p><a class="under-link" href="{{ url_for('ideas') }}">Browse Kitchen Ideas ↗</a></div>
   <img src="{{ url_for('static', filename='szechwan-noodles.jpg') }}" alt="Finished Szechwan noodles with vegetables" loading="lazy" decoding="async">
 </section>
-<section class="home-quality wrap"><div><div class="eyebrow">QUALITY & FOOD SAFETY</div><h2>Product information you can use</h2></div><div><p>Ask our team for the current product specification, allergen information and storage guidance before use.</p><a class="under-link" href="{{ url_for('contact', enquiry='Product enquiry') }}">Request product information ↗</a></div></section>
+<section class="home-quality wrap"><div><div class="eyebrow home-section-eyebrow">QUALITY & FOOD SAFETY</div><h2>Product information you can use</h2></div><div><p>Ask our team for the current product specification, allergen information and storage guidance before use.</p><a class="under-link" href="{{ url_for('contact', enquiry='Product enquiry') }}">Request product information ↗</a></div></section>
 <section class="closing"><div class="wrap closing-inner"><div><div class="eyebrow">GET IN TOUCH</div><h2>Request a sample<br><em>or kitchen trial.</em></h2></div><div class="closing-actions"><a class="button cream" href="{{ url_for('contact', enquiry='Request a sample') }}">Request a sample ↗</a><a class="button outline-light" href="{{ url_for('contact', enquiry='Arrange a kitchen trial') }}">Arrange a kitchen trial ↗</a></div></div></section>
 <script>
 const heroVideo=document.querySelector('#hero-video');
