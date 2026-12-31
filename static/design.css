@@ -237,6 +237,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--rust);outline-offse
 .home-audience .audience-gallery{gap:0}
 .home-audience .audience-gallery img{border-radius:0}
 .closing .eyebrow{font-size:18px}
+.footer,.site-footer{background:#fff}
 @media(min-width:801px){
   .feature-section.home-audience{grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(16px,2vw,32px);padding-block:8px}
 }
