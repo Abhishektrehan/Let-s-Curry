@@ -7,7 +7,7 @@
     <p class="hero-lede">Curries, sauces, marinades and pastes for professional kitchens.</p>
     <div class="actions"><a class="button dark" href="{{ url_for('products') }}">Explore our products ↗</a><a class="text-link" href="{{ url_for('contact', enquiry='Arrange a kitchen trial') }}">Ask about a kitchen trial ↗</a></div>
   </div>
-  <div class="hero-image"><video class="hero-video" id="hero-video" muted loop playsinline preload="none" poster="{{ url_for('static', filename='tomato-makhani.jpg') }}" aria-label="Curry preparation" data-src="{{ url_for('static', filename='a.mp4') }}"></video>
+  <div class="hero-image"><video class="hero-video" id="hero-video" muted loop playsinline preload="auto" aria-label="Curry preparation" src="{{ url_for('static', filename='a.mp4') }}"></video>
     <button class="video-toggle" type="button" aria-controls="hero-video">Play video</button>
   </div>
 </section>
@@ -48,10 +48,9 @@
 const heroVideo=document.querySelector('#hero-video');
 const videoToggle=document.querySelector('.video-toggle');
 function updateVideoButton(){videoToggle.textContent=heroVideo.paused?'Play video':'Pause video'}
-function playHero(){if(!heroVideo.src)heroVideo.src=heroVideo.dataset.src;heroVideo.play().catch(updateVideoButton)}
+function playHero(){heroVideo.muted=true;heroVideo.play().catch(updateVideoButton)}
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const smallScreen=window.matchMedia('(max-width: 600px)').matches;
-if(!reducedMotion&&!smallScreen&&!navigator.connection?.saveData){playHero()}
+if(!reducedMotion&&!navigator.connection?.saveData){playHero()}
 heroVideo.addEventListener('play',updateVideoButton);
 heroVideo.addEventListener('pause',updateVideoButton);
 videoToggle.addEventListener('click',()=>{if(heroVideo.paused){playHero()}else{heroVideo.pause()}});
