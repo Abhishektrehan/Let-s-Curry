@@ -1,4 +1,6 @@
-<<<<<<< HEAD
+=======
+# Let-s-Curry
+>>>>>>> 9b85686bb399415b38b2437c1ef4cc85d9bc3733
 # Let’s Curry website
 
 A responsive Flask website based on the supplied build guide. It includes Home, Our Products, six product detail pages, Kitchen Ideas, three kitchen idea pages, About Us, Contact, and Privacy.
