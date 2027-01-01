@@ -239,6 +239,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--rust);outline-offse
 .home-audience .audience-gallery img{object-fit:contain;background:#fff}
 .home-audience .audience-gallery figure{width:100%;aspect-ratio:1;overflow:hidden;background:#fff;display:grid;place-items:center}
 .home-audience .audience-gallery figure img{width:100%;height:100%;min-height:0;aspect-ratio:auto;object-fit:contain;object-position:center}
+.home-audience .audience-gallery{gap:0;aspect-ratio:1;grid-template-rows:repeat(2,minmax(0,1fr))}
+.home-audience .audience-gallery li{min-height:0}
+.home-audience .audience-gallery figure{height:100%;aspect-ratio:auto;display:block}
+.home-audience .audience-gallery figure img{display:block;object-fit:cover}
 .closing .eyebrow{font-size:18px}
 .footer,.site-footer{background:#fff}
 @media(min-width:801px){
