@@ -14,10 +14,10 @@
 <section class="feature-section wrap home-audience">
   <ul class="audience-gallery" aria-label="Who we serve photos">
     {% for image, alt in [
-      ('restaurants-audience.jpg', 'Restaurant chef plating curry'),
-      ('hotels-audience.jpg', 'Hotel chef preparing a buffet'),
-      ('caterers-audience.jpg', 'Catering chef plating dishes'),
-      ('qsr-audience.jpg', 'Quick-service chef cooking at a wok station')
+      ('audience-reference-1.png', 'Smooth, creamy curry creation'),
+      ('audience-reference-2.png', 'Signature red sauce'),
+      ('audience-reference-3.png', 'Golden marinade poured over chicken'),
+      ('audience-reference-4.png', 'Collection of finished curries')
     ] %}
     <li><figure><img src="{{ url_for('static', filename=image) }}" alt="{{ alt }}" width="640" height="640" loading="lazy" decoding="async"></figure></li>
     {% endfor %}
