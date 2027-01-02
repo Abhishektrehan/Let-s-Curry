@@ -2,7 +2,6 @@
 {% block content %}
 <section class="hero wrap">
   <div class="hero-copy">
-    <div class="eyebrow"><i></i> GOOD FOOD FOR GOOD PEOPLE</div>
     <h1><span class="wordmark-animate">Great flavour.<br><em class="wordmark-curry">Happier kitchens.</em></span></h1>
     <p class="hero-lede">Curries, sauces, marinades and pastes for professional kitchens.</p>
     <div class="actions"><a class="button dark" href="{{ url_for('products') }}">Explore our products ↗</a><a class="text-link" href="{{ url_for('contact', enquiry='Arrange a kitchen trial') }}">Ask about a kitchen trial ↗</a></div>
@@ -14,15 +13,15 @@
 <section class="feature-section wrap home-audience">
   <ul class="audience-gallery" aria-label="Who we serve photos">
     {% for image, alt in [
-      ('food-tile-1.png', 'Chef plating a curry'),
-      ('food-tile-2.png', 'Golden marinade poured over chicken'),
-      ('food-tile-3.png', 'Signature red sauce'),
-      ('food-tile-4.png', 'Smooth, creamy culinary creation')
+      ('restaurants-audience.jpg', 'Chef plating food in a restaurant kitchen'),
+      ('audience-marinade.png', 'Golden marinade poured over chicken'),
+      ('caterers-audience.jpg', 'Catering team preparing dishes'),
+      ('audience-chef.png', 'Chef working in a professional kitchen')
     ] %}
     <li><figure><img src="{{ url_for('static', filename=image) }}" alt="{{ alt }}" width="640" height="640" loading="lazy" decoding="async"></figure></li>
     {% endfor %}
   </ul>
-  <div><h1 class="audience-heading">Who we serve </h1><h1 class="audience-heading">Made for busy kitchens.</h1><p>Curries, sauces and accompaniments for the teams behind every service.</p>
+  <div><h2 class="audience-heading">Who we serve<br>Made for busy kitchens.</h2><p>Curries, sauces and accompaniments for the teams behind every service.</p>
     <ul class="audience-list"><li>Restaurants</li><li>Hotels</li><li>Caterers</li><li>QSRs</li><li>Cloud kitchens</li></ul>
   </div>
 </section>
@@ -33,9 +32,10 @@
 <section class="about-values home-benefits"><div class="wrap">
   <div class="eyebrow home-section-eyebrow">WHY LET’S CURRY</div><h2>Support for your menu</h2>
   <div class="value-grid">
-    <article><h3>Product selection</h3><p>Explore bases, sauces and accompaniments for your menu.</p></article>
-    <article><h3>Kitchen applications</h3><p>See serving ideas and discuss how products could fit your dishes.</p></article>
-    <article><h3>Kitchen trials</h3><p>Ask about samples and trials for your team.</p></article>
+    <article><h3>Easier preparation</h3><p>Explore bases and sauces for your preparation workflow.</p></article>
+    <article><h3>Consistent flavour</h3><p>Discuss preparation methods and portioning with your kitchen team.</p></article>
+    <article><h3>Menu versatility</h3><p>Explore applications across curries, sauces and accompaniments.</p></article>
+    <article><h3>Culinary support</h3><p>Ask about samples, serving ideas and kitchen trials.</p></article>
   </div>
 </div></section>
 <section class="feature-section wrap home-chef-lab">

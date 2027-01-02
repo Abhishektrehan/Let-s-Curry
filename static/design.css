@@ -255,3 +255,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--rust);outline-offse
 .home-audience .audience-gallery li{position:relative;overflow:hidden}
 .home-audience .audience-gallery figure{position:absolute;inset:0;width:100%;height:100%;margin:0;overflow:hidden}
 .home-audience .audience-gallery figure img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center;border-radius:0}
+.home-benefits .value-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.home-benefits .value-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.home-benefits .value-grid{grid-template-columns:1fr}}
